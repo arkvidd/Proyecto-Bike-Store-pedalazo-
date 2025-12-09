@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEDALAZO - Bicicletas y Accesorios</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-bicycle"></i>
+                PEDALAZO
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-button active" onclick="navigateTo('home')">
+                    <i class="fas fa-home"></i> Inicio
+                </button>
+                <button class="nav-button" onclick="navigateTo('bicicletas')">
+                    <i class="fas fa-bicycle"></i> Bicicletas
+                </button>
+                <button class="nav-button" onclick="navigateTo('accesorios')">
+                    <i class="fas fa-cogs"></i> Accesorios
+                </button>
+                <button class="nav-button" id="profileNavButton" style="display: none;" onclick="navigateTo('perfil')">
+                    <i class="fas fa-user"></i> Mi Perfil
+                </button>
+            </div>
+            <div class="header-actions">
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar productos...">
+                    <button class="search-button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <button class="action-button" onclick="toggleAuthModal()" id="authButton">
+                    <i class="fas fa-user"></i>
+                </button>
+                <button class="action-button" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="action-button" id="logoutButton" style="display: none;" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main id="main-content">
+        <!-- Página principal -->
+        
+        <!-- Redesigned Home Page -->
+        <div id="home-page" class="home-redesign">
+            <section class="hero hero-split">
+                <div class="container hero-grid">
+                    <div class="hero-text">
+                        <h1>Sube al cambio, baja los límites.</h1>
+                        <p class="lead">Experimenta la potencia y la elegancia en cada pedalada.</p>
+                        <div class="hero-buttons">
+                            <button class="hero-button primary" onclick="navigateTo('bicicletas')">
+                                <i class="fas fa-bicycle"></i> Ver bicicletas
+                            </button>
+                            <button class="hero-button outline" onclick="navigateTo('accesorios')">
+                                <i class="fas fa-cogs"></i> Explorar accesorios
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-media">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Split sections with alternating dark/light backgrounds -->
+            <section class="split-section light">
+                <div class="container split-grid">
+                    <div class="split-media">
+                        <div class="product-image"><img src="img/front/ruta.jpg" alt="Producto"></div>
+                    </div>
+                    <div class="split-text">
+                        <h2>La naturaleza es tu pista.</h2>
+                        <p>Atrévete</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="split-section dark">
+                <div class="container split-grid reverse">
+                    <div class="split-text">
+                        <h2>Velocidad. Precisión.</h2>
+                        <p>Pasión</p>
+                    </div>
+                    <div class="split-media">
+                        <div class="product-image"><img src="img/front/ruta2.jpg" alt="Producto"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="banner-section light">
+                <div class="container">
+                    <div class="banner-content">
+                        <h2>Pedalea el futuro.</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section brands-section dark">
+                <div class="container">
+                    <h2>Nuestras marcas</h2>
+                    <div class="brands-row">
+                        <!-- Keep placeholders for logos -->
+                        <div class="product-image"><img src="img/logos/shimano.avif" alt="Producto"></div>
+                        <div class="product-image"><img src="img/logos/cateye.avif" alt="Producto"></div>
+                        <div class="product-image"><img src="img/logos/dynamic.avif" alt="Producto"></div>
+                        <div class="product-image"><img src="img/logos/trek.avif" alt="Producto"></div>
+                        <div class="product-image"><img src="img/logos/tifosi.avif" alt="Producto"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section section-dark footer-cta">
+                <div class="container">
+                    <h2>PEDALAZO</h2>
+                    <p>Tienda online especializada en bicicletas y accesorios.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Página de bicicletas -->
+        <div id="bicicletas-page" class="page" style="display: none;">
+            <div class="container">
+                <h1>Bicicletas</h1>
+                
+                <div class="discount-banner">
+                    <p><strong>Descuentos hasta del 60% en bicicletas y accesorios</strong></p>
+                    <p>Este Black Friday podrás hacer tus metas con ofertas que solo aparecen una vez al año.</p>
+                </div>
+                
+                <h2>Otras Destacadas</h2>
+                <ul class="featured-list">
+                    <li><strong>Bicicleta única 40%</strong></li>
+                    <li>Accesorios de accesorios</li>
+                    <li>Ofertas de accesorios</li>
+                    <li>Promociones de accesorios</li>
+                    <li>Fotos de accesorios</li>
+                    <li>Dichos productos</li>
+                </ul>
+                
+                <p class="urgency-text"><strong>¡CORRE! LAS UNIDADES VUELAN:</strong></p>
+                <p>Ofertas de accesorios y promociones de accesorios</p>
+                
+                <h2>SIENTE LA POTENCIA EN CADA PEDALEO</h2>
+                
+                <div class="product-grid">
+                    <!-- Producto 1 -->
+                    <div class="product-card">
+                        <div class="product-image"><img src="img/bicicletas/diverso4.png" alt="Producto"></div>
+                        <div class="product-brand">PEDALAZO</div>
+                        <div class="product-name">Diverso 4 Pro LTD</div>
+                        <p class="product-description">De aventura a carrera en gravel: velocidad inigualable, capacidad sin rival, confianza total.</p>
+                        <div class="product-price">$ 43.990.000</div>
+                        <button class="product-button" onclick="addToCart('Diverso 4 Pro LTD', 43990000)">
+                            <i class="fas fa-cart-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                    
+                    <!-- Producto 2 -->
+                    <div class="product-card">
+                        <div class="product-image"><img src="img//bicicletas/S-Works Turbo Creo 2.png" alt="Producto"></div>
+                        <div class="product-brand">Specialized</div>
+                        <div class="product-name">S-Works Turbo Creo 2</div>
+                        <p class="product-description">Con más potencia, gran autonomía, peso ligero, enorme espacio para neumáticos.</p>
+                        <div class="product-price">$ 58.690.000</div>
+                        <button class="product-button" onclick="addToCart('S-Works Turbo Creo 2', 58690000)">
+                            <i class="fas fa-cart-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                    
+                    <!-- Producto 3 -->
+                    <div class="product-card">
+                        <div class="product-image"><img src="img/bicicletas/SantaCruz.png" alt="Producto"></div>
+                        <div class="product-brand">SANTA CRUZ</div>
+                        <div class="product-name">Santa Cruz V10</div>
+                        <p class="product-description">Increiblemente liviana, gran autonomía, Doble amortiguador, Fibra de carbono.</p>
+                        <div class="product-price">$ 38.990.000</div>
+                        <button class="product-button" onclick="addToCart('Santa Cruz V10', 38990000)">
+                            <i class="fas fa-cart-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                    
+                    <!-- Producto 4 -->
+                    <div class="product-card">
+                        <div class="product-image"><img src="img/bicicletas/Turbo Tero 3.0.png" alt="Producto"></div>
+                        <div class="product-brand">Specialized</div>
+                        <div class="product-name">Turbo Tero 3.0</div>
+                        <p class="product-description">La nueva Turbo Tero es una bicicleta eléctrica de montaña equipada para tus rutas.</p>
+                        <div class="product-price">$ 7.992.000</div>
+                        <button class="product-button" onclick="addToCart('Turbo Tero 3.0', 7992000)">
+                            <i class="fas fa-cart-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                    
+                    <!-- Producto 5 -->
+                    <div class="product-card">
+                        <div class="product-image"><img src="img/bicicletas/S-Works Tarmac SL8.png" alt="Producto"></div>
+                        <div class="product-brand">Specialized</div>
+                        <div class="product-name">S-Works Tarmac SL8</div>
+                        <p class="product-description">No hay nada más rápido que la Tarmac SL8, Velocidad brutal en carretera.</p>
+                        <div class="product-price">$ 56.990.000</div>
+                        <button class="product-button" onclick="addToCart('S-Works Tarmac SL8', 56990000)">
+                            <i class="fas fa-cart-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                    
+                    <!-- Producto 6 -->
+                    <div class="product-card">
+                        <div class="product-image"><img src="img/bicicletas/Riprock 20.png" alt="Producto"></div>
+                        <div class="product-brand">Specialized</div>
+                        <div class="product-name">Riprock 20</div>
+                        <p class="product-description">La libertad es la ausencia de miedo. Y montar sin miedo requiere una bicicleta única.</p>
+                        <div class="product-price">$ 2.290.000</div>
+                        <button class="product-button" onclick="addToCart('Riprock 20', 2290000)">
+                            <i class="fas fa-cart-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Página de accesorios -->
+        <div id="accesorios-page" class="page" style="display: none;">
+            <div class="container">
+                <h1>Accesorios</h1>
+                
+                <div class="product-grid">
+                    <!-- Producto 1 -->
+                    <div class="product-card">
+                        <div class="product-image"><img src="img/accesorios/LLANTA CONTINENTAL GRAND PRIX 4 SEASON.png" alt="Producto"></div>
+                        <div class="product-brand">CONTINENTAL</div>
+                        <div class="product-name">LLANTA CONTINENTAL GRAND PRIX 4 SEASON</div>
+                        <p class="product-description">Es un neumático de ruta muy avanzado.</p>
+                        <div class="product-price">$ 89.400</div>
+                        <button class="product-button" onclick="addToCart('LLANTA CONTINENTAL GRAND PRIX 4 SEASON', 89400)">
+                            <i class="fas fa-cart-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                    
+                    <!-- Producto 2 -->
+                    <div class="product-card">
+                        <div class="product-image"><img src="img/accesorios/CASCO RUTA AGILIS.png" alt="Producto"></div>
+                        <div class="product-brand">CIRIO</div>
+                        <div class="product-name">CASCO RUTA AGILIS</div>
+                        <p class="product-description">La carcasa externa del cuerpo rígido se extiende hacia el interior del casco.</p>
+                        <div class="product-price">$ 161.400</div>
+                        <button class="product-button" onclick="addToCart('CASCO RUTA AGILIS', 161400)">
+                            <i class="fas fa-cart-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                    
+                    <!-- Producto 3 -->
+                    <div class="product-card">
+                        <div class="product-image"><img src="img/accesorios/CRANKBROTHERS MULTITOOL 19.png" alt="Producto"></div>
+                        <div class="product-brand">CRANKBROTHERS</div>
+                        <div class="product-name">CRANKBROTHERS MULTITOOL 19</div>
+                        <p class="product-description">Corta cadenas, Llaves hexagonales: #2, 3, 5, 3, 4, 5, 6, 8.*</p>
+                        <div class="product-price">$ 77.400</div>
+                        <button class="product-button" onclick="addToCart('CRANKBROTHERS MULTITOOL 19', 77400)">
+                            <i class="fas fa-cart-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                    
+                    <!-- Producto 4 -->
+                    <div class="product-card">
+                        <div class="product-image"><img src="img/accesorios/GAFAS TIFOSI PODIUM XC.png" alt="Producto"></div>
+                        <div class="product-brand">TIFOSI</div>
+                        <div class="product-name">GAFAS TIFOSI PODIUM XC</div>
+                        <p class="product-description">Con monturas sin montura y patillas anchas para mayor estabilidad y resistencia.</p>
+                        <div class="product-price">$ 119.500</div>
+                        <button class="product-button" onclick="addToCart('GAFAS TIFOSI PODIUM XC', 119500)">
+                            <i class="fas fa-cart-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                    
+                    <!-- Producto 5 -->
+                    <div class="product-card">
+                        <div class="product-image"><img src="img/accesorios/SILLIN SPORT WSD.png" alt="Producto"></div>
+                        <div class="product-brand">BONTRAGER</div>
+                        <div class="product-name">SILLIN SPORT WSD</div>
+                        <p class="product-description">Cuenta con una rotación pélvica vertical para ir más lejos.</p>
+                        <div class="product-price">$ 47.400</div>
+                        <button class="product-button" onclick="addToCart('SILLIN SPORT WSD', 47400)">
+                            <i class="fas fa-cart-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                    
+                    <!-- Producto 6 -->
+                    <div class="product-card">
+                        <div class="product-image"><img src="img/accesorios/PEDAL CRANKBROS STAMP 1 GRANDE V2.png" alt="Producto"></div>
+                        <div class="product-brand">CRANKBROTHERS</div>
+                        <div class="product-name">PEDAL CRANKBROS STAMP 1 GRANDE V2</div>
+                        <p class="product-description">Redefinido para arrancar La Nueva Stamp 1 Gen 2.</p>
+                        <div class="product-price">$ 185.000</div>
+                        <button class="product-button" onclick="addToCart('PEDAL CRANKBROS STAMP 1 GRANDE V2', 185000)">
+                            <i class="fas fa-cart-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                </div>
+                
+                <section class="section section-dark">
+                    <h2>PEDALAZO</h2>
+                    <p>Tu tienda online especializada en bicicletas, componentes y accesorios.</p>
+                    <p>Tecnología, calidad y pasión por el ciclismo en Colombia.</p>
+                </section>
+            </div>
+        </div>
+
+        <!-- Página de perfil -->
+        <div id="perfil-page" class="page" style="display: none;">
+            <div class="container">
+                <div class="profile-header">
+                    <h1>Mi Perfil</h1>
+                    <p>Gestiona tu información personal y preferencias</p>
+                </div>
+                
+                <div class="profile-content">
+                    <div class="profile-card">
+                        <h2>Información Personal</h2>
+                        <div class="profile-info">
+                            <div class="info-item">
+                                <label>Nombre completo:</label>
+                                <span id="profileName">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Correo electrónico:</label>
+                                <span id="profileEmail">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Fecha de registro:</label>
+                                <span id="profileDate">-</span>
+                            </div>
+                        </div>
+                        <button class="profile-button" onclick="showEditProfile()">
+                            <i class="fas fa-edit"></i> Editar Perfil
+                        </button>
+                    </div>
+                    
+                    <div class="profile-card">
+                        <h2>Mis Pedidos</h2>
+                        <div class="orders-list">
+                            <p class="no-orders">No tienes pedidos realizados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Palmira, Colombia</p>
+                    <p><i class="fas fa-phone"></i> +57 3215145134</p>
+                    <p><i class="fas fa-envelope"></i> Contacto@pedalazo.com.co</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces rápidos</h3>
+                    <p><a href="#" onclick="navigateTo('home')">Inicio</a></p>
+                    <p><a href="#" onclick="navigateTo('bicicletas')">Bicicletas</a></p>
+                    <p><a href="#" onclick="navigateTo('accesorios')">Accesorios</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <p><i class="fab fa-facebook"></i> Facebook</p>
+                    <p><i class="fab fa-instagram"></i> Instagram</p>
+                    <p><i class="fab fa-twitter"></i> Twitter</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PEDALAZO. Todos los derechos reservados</p>
+                <p>Desarrollado por E-D-A-W</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de autenticación -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="toggleAuthModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Iniciar Sesión</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">Registrarse</button>
+            </div>
+            
+            <!-- Formulario de Login -->
+            <div id="loginForm" class="auth-form active">
+                <h2>Bienvenido de nuevo</h2>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginEmail">Correo electrónico</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Contraseña</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Recordarme</span>
+                        </label>
+                        <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                    </div>
+                    <button type="submit" class="modal-button">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </button>
+                </form>
+                <div class="auth-divider">
+                    <span>o</span>
+                </div>
+                <p class="auth-switch">
+                    ¿No tienes cuenta? <a href="#" onclick="switchAuthTab('register')">Regístrate aquí</a>
+                </p>
+            </div>
+            
+            <!-- Formulario de Registro -->
+            <div id="registerForm" class="auth-form">
+                <h2>Crear Cuenta</h2>
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label for="registerName">Nombre completo</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Correo electrónico</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Contraseña</label>
+                        <input type="password" id="registerPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Confirmar contraseña</label>
+                        <input type="password" id="registerConfirmPassword" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox" id="acceptTerms" required>
+                            <span>Acepto los <a href="#">términos y condiciones</a></span>
+                        </label>
+                    </div>
+                    <button type="submit" class="modal-button">
+                        <i class="fas fa-user-plus"></i> Crear Cuenta
+                    </button>
+                </form>
+                <div class="auth-divider">
+                    <span>o</span>
+                </div>
+                <p class="auth-switch">
+                    ¿Ya tienes cuenta? <a href="#" onclick="switchAuthTab('login')">Inicia sesión aquí</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de éxito de registro -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>¡Cuenta Creada Exitosamente!</h2>
+            <p>Tu cuenta ha sido creada correctamente. Ahora puedes iniciar sesión.</p>
+            <button class="modal-button success-button" onclick="closeSuccessModal()">
+                <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de editar perfil -->
+    <div class="modal" id="editProfileModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeEditProfile()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>Editar Perfil</h2>
+            <form id="editProfileForm">
+                <div class="form-group">
+                    <label for="editName">Nombre completo</label>
+                    <input type="text" id="editName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">Correo electrónico</label>
+                    <input type="email" id="editEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPassword">Nueva contraseña (opcional)</label>
+                    <input type="password" id="editPassword" placeholder="Dejar en blanco para no cambiar">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="modal-button secondary" onclick="closeEditProfile()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="modal-button">
+                        <i class="fas fa-save"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+<!-- Carrito de compras -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <button class="close-modal" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Los productos del carrito se agregarán aquí -->
+        </div>
+        <div class="cart-total" id="cartTotal">
+            Total: $0
+        </div>
+        <button class="checkout-button" onclick="checkout()">
+            <i class="fas fa-credit-card"></i> Proceder al pago
+        </button>
+    </div>
+
+
+    <script src="script.js"></script>
+    <div id="toast-container"></div>
+</body>
+</html>
